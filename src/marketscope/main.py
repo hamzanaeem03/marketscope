@@ -9,11 +9,6 @@
 # Status: Ready
 
 
-
-
-
-
-
 print("MarketScope")
 print("--------------------")
 print("AAPL", "MSFT", "NVDA", sep=" | ")

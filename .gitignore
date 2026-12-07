@@ -14,6 +14,7 @@ env/
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # IDE
 .vscode/
@@ -26,7 +27,16 @@ Thumbs.db
 # Testing / coverage
 .pytest_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Package builds
+build/
+dist/
+*.egg-info/
 
 # Data files
 data/raw/
