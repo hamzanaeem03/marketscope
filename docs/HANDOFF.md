@@ -1,5 +1,6 @@
 # MarketScope — Handoff
 
+
 > **Read this first.** This is the single source of truth for the project's **current state**: what MarketScope is, what's done, what's in progress, what's next and what's still undecided. It's written so that a person or an AI assistant with no prior context can pick up the work.
 >
 > **Last updated:** 2026-12-07 · **Stage:** M0 — Local setup verified; owner review and hosted CI pending · **Next coding milestone:** M1 — News ingestion
