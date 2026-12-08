@@ -63,7 +63,7 @@ The course doesn't cover these topics. Each is learned in the weekly review slot
 - [x] Folder skeleton per ADR-0004, `.gitkeep` in empty folders (K3)
 - [x] `docker-compose.yml` with PostgreSQL + pgvector for local development
 - [x] Fill in the "Commands" section of `AGENTS.md`
-- [ ] Owner reviews, commits and pushes the M0 changes; hosted CI verified green on `main`
+- [x] Owner committed and pushed the M0 changes via PR #2; hosted CI verified green on `main` at `34b2585`
 
 **Done when:** a fresh clone can be set up by following the README, and CI is green on `main`.
 

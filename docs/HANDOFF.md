@@ -2,16 +2,16 @@
 
 > **Read this first.** This is the single source of truth for the project's **current state**: what MarketScope is, what's done, what's in progress, what's next and what's still undecided. It's written so that a person or an AI assistant with no prior context can pick up the work.
 >
-> **Last updated:** 2026-12-07 · **Stage:** M0 — Local setup verified; owner review and hosted CI pending · **Next coding milestone:** M1 — News ingestion
+> **Last updated:** 2026-12-07 · **Stage:** M0 tooling merged and CI verified; M1 planning · **Next coding milestone:** M1 — News ingestion
 
 ---
 
 ## 1. TL;DR
 
 - **What:** a market intelligence platform for a small, fixed list of stocks. It collects news and prices, analyses them with ML, NLP and deep learning models, and answers questions through an AI assistant that cites its sources. It is **not** a trading tool and gives no buy/sell advice.
-- **Where we are:** planning is done and consolidated into `docs/`. The stack, storage, layout, news source and tickers are decided ([ADR index](adr/README.md)). M0 tooling is configured and verified locally; the installable package still contains only the course exercise and package placeholders. No product features exist yet.
-- **Working on now:** finishing M0 through owner review and hosted CI verification.
-- **Next action:** owner reviews, commits and pushes the setup; verify CI green on `main`, then begin M1's first task: `NewsArticle` + `NewsFetcher`.
+- **Where we are:** planning is consolidated into `docs/`. The stack, storage, layout, news source and tickers are decided ([ADR index](adr/README.md)). M0 tooling is merged into `main` and verified locally and in hosted CI; the installable package still contains only the course exercise and package placeholders. No product features exist yet.
+- **Working on now:** owner walkthrough of the project and M1 ingestion requirements.
+- **Next action:** owner implements a small `NewsArticle` class from requirements and gets a review, then adds fixture-based RSS parsing and fetching. Settle article/ticker association and K7 before implementing storage.
 - **Supported tickers:** AAPL, MSFT, NVDA, TSLA, JPM ([scope.md](scope.md#supported-tickers)).
 - **Biggest risk:** news history only builds up from the day collection starts, so daily collection should begin as early as possible ([R1](#9-risks)).
 
@@ -37,7 +37,7 @@ Details: [scope.md](scope.md) · [architecture.md](architecture.md) · [roadmap.
 
 | # | Milestone | Course phase | Status |
 |---|---|---|---|
-| M0 | Setup & tooling | — | 🔄 Local setup verified; owner review + hosted CI pending |
+| M0 | Setup & tooling | — | 🔄 Tooling merged + CI green; owner documentation walkthrough ongoing |
 | M1 | News ingestion foundation | Python (taught) | ⏳ Next |
 | M2 | Web app v0 (Django) | Django (being taught) | ⏸ Waiting on M1 data (or fixtures, R6) |
 | M3 | Price data & pipeline | NumPy & Pandas | ⬜ Not started |
@@ -68,18 +68,20 @@ Legend: ✅ done · 🔄 in progress · ⏳ next · ⏸ blocked/waiting · ⬜ n
 - Course: the *Python for Data Science* phase is complete.
 - **2026-12-07:** repository review completed; M0 remains in progress. Confirmed `.env.example` is ignored and the local venv's batch activation points to the old location. Running the exercise through the venv failed to launch its base interpreter in the review environment.
 - **2026-12-07:** M0 local setup implemented and verified ([ADR-0006](adr/0006-development-tooling.md)): rebuilt Python 3.12 venv, editable package installation, ruff/security lint, strict mypy, pytest with subprocess coverage, installed pre-commit hooks, dependency audit, CI/Dependabot configuration, MIT license, safe env template and folder skeleton. Resolves K1–K5. Wheel and source distribution build successfully; a clean wheel install runs outside the repo. All hooks and secret scans pass; the dependency audit found no known vulnerabilities. PostgreSQL 17.12 + pgvector 0.8.7 startup verified, then container stopped with its data volume retained. GitHub secret scanning and push protection verified enabled.
+- **2026-12-07:** owner merged M0 setup through PR #2, commit `34b2585`. Local and remote `main` matched with a clean working tree at verification; the setup branch had identical contents. [Hosted CI passed for this commit](https://github.com/hamzanaeem03/marketscope/actions/runs/47886435064).
 
 ## 5. In progress
 
-- **Documentation set** (this folder, plus [AGENTS.md](../AGENTS.md)): created 2026-11-26, awaiting the owner's review and first commit.
-- **M0 setup:** ready for owner review and commit. The Git hook is installed locally; an ignored `.env` contains a generated local database password. Hosted CI has not run for these changes; M0 remains open until the owner pushes and verifies green CI on `main`.
+- **Documentation walkthrough:** documentation is committed; the owner is working through the tooling, project design and M1 plan.
+- **M0 setup:** merged and hosted CI verified green on `main`. The Git hook is installed locally; an ignored `.env` contains a generated local database password. Documentation review remains tracked in the roadmap.
+- **M1 planning:** explain ingestion as small owner-written Python tasks. Proposed starting point: one `NewsArticle` with multiple supported tickers, followed by parsing a saved fixture. Exact feeds and the raw-RSS/derived-JSON storage boundary (K7) remain undecided; no M1 code or new architecture decision has been implemented.
 - **Course:** Django is being taught now. The instructor moved it ahead of NumPy/Pandas.
 
 ## 6. Next up (in order)
 
-1. **Owner:** review the documentation and M0 tooling, then commit and push the setup (suggested message: `chore: set up Python development tooling`).
-2. **Finish M0:** verify all GitHub Actions jobs pass on `main` and mark the remaining review/commit checklist items complete. Local checks have passed; hosted Windows/Linux and database jobs still need their first run.
-3. **M1, task 1:** the `NewsArticle` data class and `NewsFetcher` for RSS feeds. The owner writes the code from requirements and hints, then gets a review.
+1. **Owner:** finish the documentation walkthrough; M0 is already merged and hosted CI is green.
+2. **M1, task 1:** define and test `NewsArticle` from requirements. Decide how one article relates to multiple tickers. The owner writes the implementation, then gets a review.
+3. **M1, subsequent tasks:** parse saved RSS fixtures, choose and document permitted feeds, implement the HTTP fetcher, settle K7 in an ADR, then add deduplication, storage, CLI and scheduling. Proposed HTTP/parsing tools are Requests and feedparser; neither has been added as a runtime dependency yet.
 4. **Start news collection, several times a day,** as soon as the fetcher works ([R1, R9](#9-risks)).
 5. **M2 (Django web app v0)**, ideally submitted as the course's Django project (D6).
 6. **Owner:** settle D6–D9 in [§7](#7-pending-decisions) when possible; D6 and D9 need the instructor.
@@ -198,6 +200,7 @@ Keep this file short: detail belongs in the specific doc, linked from here.
 
 ## 15. Session log
 
+- **2026-12-07:** Explained M0 and the product design, verified PR #2's setup is on local/remote `main` at `34b2585` with identical setup-branch contents, and confirmed hosted CI success for that commit (run 47886435064). Began the M1 requirements walkthrough: an owner-written article class, saved-fixture parsing, controlled HTTP fetching, URL deduplication and scheduled file-based collection. Proposed support for multiple tickers per article; raw RSS versus derived JSON (K7) and source selection remain open. Updated stale merge/CI tracking. No M1 implementation or new accepted architecture decision added.
 - **2026-12-07:** Started M0 at the owner's request. Rebuilt `.venv` with Python 3.12.10, installed the package/dev tools and Git hook, and added packaging/tool configs, CI, Dependabot, MIT license, env template, Compose and folder placeholders. Recorded tooling choices in ADR-0006. Passed ruff lint/format, strict mypy, one offline packaging test with subprocess coverage, all pre-commit hooks, `pip check`, and pip-audit (no known vulnerabilities). Built wheel/sdist; verified a clean wheel install outside the checkout. Gitleaks found no leaks in history or tracked/new source files. Verified PostgreSQL 17.12 + pgvector 0.8.7 startup, then stopped the container, retaining the volume and ignored local `.env`. Confirmed GitHub secret scanning/push protection enabled. Resolved K1–K5. Owner review, commit/push and the first hosted green CI run remain; no commit or push performed.
 - **2026-12-07:** Reviewed all source files, repository configuration, planning docs and accepted ADRs. No product implementation or tests exist yet; M0 status and next steps remain unchanged. Confirmed K4 with `git check-ignore .env.example` and the stale path in `.venv/Scripts/activate.bat` (K1). Attempted the documented exercise command; the venv could not launch its Windows Store base interpreter in this environment, so runtime behaviour was not verified. Added K7 for the raw RSS/JSON storage ambiguity. No code changes or architecture decisions made.
 - **2026-11-26:** Owner decisions recorded:

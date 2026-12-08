@@ -11,7 +11,7 @@ A milestone isn't done until its tagged items are ticked.
 ## Security
 
 - [x] [M0] `.env` files, keys and certificates are ignored by git
-- [ ] [M0] `.env.example` committed, listing every setting with no real values (file prepared; owner commit pending)
+- [x] [M0] `.env.example` committed, listing every setting with no real values
 - [x] [M0] Secret scanning configured in pre-commit and CI (gitleaks); local hook/history scans pass and GitHub push protection verified enabled
 - [x] [M0] Dependency audit in CI (pip-audit) + Dependabot updates configured
 - [x] [M0] Security lint rules enabled (ruff's `S` / bandit rules)
@@ -91,7 +91,7 @@ Encryption protects data that is actually sensitive. Encrypting public data adds
 
 - [x] [M0] ruff (lint + format), mypy, pytest with coverage, pre-commit hooks configured
 - [x] [M0] CI on every push and PR: lint, type-check, tests, security scans configured
-- [ ] [M0] Owner pushes the setup; hosted CI verified green on `main`
+- [x] [M0] Owner pushed the setup; hosted CI verified green on `main` at `34b2585`
 - [ ] [M0] Conventional Commits; at least one commit per week
 - [ ] [M1] Tests never hit the network (recorded fixtures)
 - [ ] [M3] Coverage gate on `core` (target ≥ 80%)
